@@ -1,0 +1,17 @@
+# This project's static analysis. The kit's policy — Larastan, level max — comes from
+# Core and arrives with it; what follows is the project's own and no update touches it.
+includes:
+    - vendor/devels/sk-platform-core/tooling/phpstan.neon
+
+parameters:
+    # The package's own result cache. In the shared system temp every package overwrote the
+    # one before it, so nothing was ever reused between runs.
+    tmpDir: storage/framework/cache/phpstan
+    paths:
+        - app
+        - database
+        - tests
+    excludePaths:
+        # Pest's arch DSL is resolved at runtime through magic calls; there is nothing
+        # here for static analysis to model.
+        - tests/Arch

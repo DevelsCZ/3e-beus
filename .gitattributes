@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+# The Starter Kit's own CI; a project created from it gets ci.yml, its own.
+/.github/workflows/skeleton.yml export-ignore
+# The workspace's own configuration with every package of the kit; a project starts with the base.
+/composer.workspace.json export-ignore
+/composer.workspace.lock export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore

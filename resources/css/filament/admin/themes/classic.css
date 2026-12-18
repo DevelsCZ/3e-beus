@@ -1,0 +1,107 @@
+/*
+ * The classic admin look — `ADMIN_THEME=classic`, the default. A Filament theme, compiled
+ * by this project's Vite build and handed to the panel with `->viteTheme()` by
+ * `App\Enums\AdminTheme`, which also holds its palette and font.
+ *
+ * Taken from the reference kit's `themes/classic.css`, values and all: a stylesheet
+ * carries no decision about how anything relates to anything, and these were tuned by
+ * people looking at the screens.
+ *
+ * `@source` points at every place a Tailwind class can be written for the panel: this
+ * project's screens, Filament's own views, and every installed plugin's admin — the
+ * classes in a plugin's resource are compiled here, because only the project builds.
+ */
+@import 'tailwindcss';
+@import '../../../../../vendor/filament/filament/resources/css/index.css';
+@import '../../../../../vendor/filament/filament/resources/css/theme.css';
+/* Filters in the column headers — Core's `HeaderFilters`, drawn by this package. */
+@import '../../../../../vendor/leek/filament-header-filters/resources/css/filament-header-filters.css';
+@import '../shared.css';
+
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@source '../../../../../app/Filament/**/*.php';
+@source '../../../../../app/Extensions/**/*.php';
+@source '../../../../../resources/views/**/*.blade.php';
+@source '../../../../../vendor/filament/**/*.blade.php';
+@source '../../../../../vendor/leek/filament-header-filters/resources/views/**/*.blade.php';
+@source '../../../../../vendor/devels/*/src/**/*.php';
+@source '../../../../../vendor/devels/*/resources/views/**/*.blade.php';
+
+@layer components {
+    .admin-dashboard .fi-section:not(.fi-section-not-contained),
+    .admin-dashboard .fi-ta-ctn,
+    .admin-dashboard .fi-wi-stats-overview-stat {
+        border-radius: 0.75rem;
+        box-shadow: 0 0 0 1px rgb(15 23 42 / 0.08);
+    }
+
+    .dark.admin-dashboard .fi-section:not(.fi-section-not-contained),
+    .dark.admin-dashboard .fi-ta-ctn,
+    .dark.admin-dashboard .fi-wi-stats-overview-stat,
+    .dark .admin-dashboard .fi-section:not(.fi-section-not-contained),
+    .dark .admin-dashboard .fi-ta-ctn,
+    .dark .admin-dashboard .fi-wi-stats-overview-stat {
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.10);
+    }
+
+    .admin-dashboard .fi-wi-stats-overview-stat {
+        padding: 1rem 1.25rem;
+    }
+
+    .admin-dashboard .fi-wi-stats-overview-stat-value {
+        font-size: 1.75rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.035em;
+    }
+
+    .admin-dashboard .fi-wi-stats-overview-stat-label {
+        font-size: 0.8125rem;
+    }
+
+    .admin-dashboard .fi-section-header,
+    .admin-dashboard .fi-ta-header {
+        padding: 1rem 1.25rem;
+    }
+
+    .admin-dashboard .fi-ta-cell {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom spacing and sizing for sidebar */
+    .fi-sidebar-nav-groups {
+        row-gap: calc(var(--spacing) * 3);
+    }
+    .fi-sidebar-group-btn {
+        padding-top: calc(var(--spacing));
+        padding-bottom: calc(var(--spacing));
+    }
+    .fi-sidebar-item-btn {
+        column-gap: calc(var(--spacing) * 2);
+        border-radius: var(--radius-md);
+        padding: calc(var(--spacing) * 2);
+    }
+    .fi-icon.fi-size-lg {
+        width: calc(var(--spacing) * 5);
+        height: calc(var(--spacing) * 5);
+    }
+    .fi-sidebar-item-label {
+        font-size: var(--text-sm);
+    }
+
+    /* Stats Overview Card Customization */
+    .fi-wi-stats-overview-stat-label-ctn .fi-wi-stats-overview-stat-label,
+    .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+        @apply font-semibold text-slate-900 dark:text-white/90;
+    }
+
+    /* Admin Navbar scroll bar */
+    .fi-sidebar-nav {
+        scrollbar-color: oklch(0.92 0.004 286.32) transparent;
+    }
+    .dark .fi-sidebar-nav {
+        scrollbar-color: #18181C transparent;
+    }
+}

@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+/* Where installed platform packages keep their views. Generated — see
+   `php artisan platform:sync-assets`. */
+@import './platform.generated.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';

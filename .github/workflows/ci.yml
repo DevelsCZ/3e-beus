@@ -1,0 +1,71 @@
+name: CI
+
+# This project's checks: the same `composer test` a developer runs, on every push to main
+# and on every pull request. The file is the project's own — `platform:update` never
+# touches it — so change it as the project needs: deploy steps, other branches, another
+# CI service altogether.
+#
+# The kit's packages are private. Composer reads them with the repository secret
+# COMPOSER_AUTH: {"github-oauth": {"github.com": "<token>"}} for a token that can read the
+# kit's repositories, or whatever the registry the project installs from asks for. Never
+# commit the token or an auth.json.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Reading is all a test run does; no checkout keeps the token (`persist-credentials`).
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    # The Starter Kit's own repository runs skeleton.yml instead; this is for the projects
+    # created from it.
+    if: github.repository != 'DevelsCZSkeleton/sk-starter-kit'
+    runs-on: ubuntu-24.04
+
+    env:
+      COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.4'
+          # PCOV: `composer test` holds the suite to 90 % line coverage.
+          coverage: pcov
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      # Where Composer keeps downloads on this runner, asked rather than assumed: a wrong
+      # path caches nothing.
+      - id: composer-cache
+        run: echo "dir=$(composer config --global cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - run: composer install --no-interaction --no-progress --prefer-dist
+
+      - run: cp .env.example .env && php artisan key:generate
+
+      # The doctor in `composer test` checks the built assets, so they are built first.
+      - run: npm ci && npm run build
+
+      - run: composer test

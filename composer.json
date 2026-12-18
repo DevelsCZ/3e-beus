@@ -1,0 +1,191 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "devels/3e-beus",
+    "type": "project",
+    "description": "Web Nástrojárny BEUS s.r.o. – CNC obrábění, nástroje a formy na zakázku",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-platform-core.git"
+        },
+        {
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-users.git"
+        },
+        {
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-theme-default.git"
+        },
+        {
+            "name": "sk-plugin-dev-tools",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-dev-tools.git"
+        },
+        {
+            "name": "sk-plugin-pages",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-pages.git"
+        },
+        {
+            "name": "sk-plugin-navigation",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-navigation.git"
+        },
+        {
+            "name": "sk-plugin-rich-content",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-rich-content.git"
+        },
+        {
+            "name": "sk-plugin-media-manager",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-media-manager.git"
+        },
+        {
+            "name": "sk-plugin-contact-forms",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-contact-forms.git"
+        },
+        {
+            "name": "sk-plugin-seo",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-seo.git"
+        },
+        {
+            "name": "sk-plugin-redirects",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-redirects.git"
+        },
+        {
+            "name": "sk-plugin-usp",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-usp.git"
+        },
+        {
+            "name": "sk-plugin-custom-fields",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-custom-fields.git"
+        },
+        {
+            "name": "sk-plugin-custom-post-types",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-custom-post-types.git"
+        },
+        {
+            "name": "sk-plugin-email-log",
+            "type": "vcs",
+            "url": "git@github.com:DevelsCZSkeleton/sk-plugin-email-log.git"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "devels/sk-platform-core": "^1.0.0-rc.21",
+        "devels/sk-plugin-contact-forms": "^1.0.0-rc.5",
+        "devels/sk-plugin-custom-fields": "^1.0.0-rc.5",
+        "devels/sk-plugin-custom-post-types": "^1.0.0-rc.7",
+        "devels/sk-plugin-dev-tools": "^1.0.0-rc.7",
+        "devels/sk-plugin-email-log": "^1.0.0-rc.2",
+        "devels/sk-plugin-media-manager": "^1.0.0-rc.6",
+        "devels/sk-plugin-navigation": "^1.0.0-rc.5",
+        "devels/sk-plugin-pages": "^1.0.0-rc.5",
+        "devels/sk-plugin-redirects": "^1.0.0-rc.2",
+        "devels/sk-plugin-rich-content": "^1.0.0-rc.6",
+        "devels/sk-plugin-seo": "^1.0.0-rc.5",
+        "devels/sk-plugin-users": "^1.0.0-rc.6",
+        "devels/sk-plugin-usp": "^1.0.0-rc.5",
+        "devels/sk-theme-default": "^1.0.0-rc.4",
+        "laravel/framework": "^13.44.1",
+        "laravel/sanctum": "^4.3.3",
+        "laravel/tinker": "^3.0.2"
+    },
+    "require-dev": {
+        "barryvdh/laravel-debugbar": "^4.4.4",
+        "fakerphp/faker": "^1.24.1",
+        "larastan/larastan": "^3.12.1",
+        "laravel/boost": "^2.10",
+        "laravel/pail": "^1.2.7",
+        "laravel/pint": "^1.32.1",
+        "laravel/sail": "^1.68.0",
+        "mockery/mockery": "^1.6.15",
+        "nunomaduro/collision": "^8.9.5",
+        "pestphp/pest": "^5.2.1",
+        "pestphp/pest-plugin-laravel": "^5.0.1",
+        "rector/rector": "^2.6.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "@php artisan storage:link",
+            "@php artisan platform:cache"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+        ],
+        "test:lint": "pint --test --parallel",
+        "test:types": "phpstan analyse --memory-limit=2G --ansi",
+        "test:refactor": "rector --dry-run --ansi",
+        "test:doctor": "@php artisan platform:doctor",
+        "test:arch": "@php -d memory_limit=1G vendor/bin/pest --testsuite=Arch --ci --colors=always",
+        "test:unit": "@php -d memory_limit=2G vendor/bin/pest --testsuite=Unit,Feature --ci --parallel --colors=always --coverage --min=90",
+        "test": [
+            "@composer test:refactor",
+            "@composer test:lint",
+            "@composer test:types",
+            "@composer test:assets",
+            "@composer test:doctor",
+            "@composer test:arch",
+            "@composer test:unit"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi",
+            "@php artisan filament:upgrade"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan starter-kit:sail --ansi",
+            "@php -r \"file_exists('CHANGELOG.md') && unlink('CHANGELOG.md');\"",
+            "@php -r \"require 'vendor/autoload.php'; array_map([new Illuminate\\Filesystem\\Filesystem, 'deleteDirectory'], ['tests/Kit', 'tests/Unit/Kit', 'tests/Feature/Kit', 'tests/Arch/Kit']); is_file('.github/workflows/skeleton.yml') && unlink('.github/workflows/skeleton.yml'); array_map('unlink', array_filter(['composer.workspace.json', 'composer.workspace.lock'], 'is_file'));\""
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "test:assets": "@php artisan platform:sync-assets --check"
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "RC",
+    "prefer-stable": true
+}

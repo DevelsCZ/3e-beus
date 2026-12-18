@@ -1,0 +1,45 @@
+/*
+ * Behaviour every admin theme shares (`themes/*.css` import it). Purely visual choices
+ * stay in the theme files, so each theme can restyle freely.
+ *
+ * Taken from the reference kit's `resources/css/filament/admin/shared.css`: a stylesheet
+ * carries no decision about how anything relates to anything. Display density is left
+ * out — it travels with Core.
+ */
+@layer components {
+    .fi-fo-rich-editor .fi-fo-rich-editor-content,
+    .fi-fo-rich-editor .fi-fo-rich-editor-panels,
+    .fi-fo-rich-editor .fi-fo-rich-editor-panel {
+        min-width: 0;
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-merge-tag-btn {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .fi-fo-rich-editor .fi-fo-rich-editor-merge-tag-btn span[data-type='mergeTag'] {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Edit/View Tabs (Relation) */
+    .fi-tabs:not(.fi-contained) {
+        margin-inline: inherit;
+        margin-inline-end: auto;
+    }
+
+    .fi-dropdown-panel {
+        z-index: 21 !important;
+    }
+
+    /* Filament capitalises every word of a search group ("Vlastní Pole"); Czech and German
+       capitalise only the first, and the labels arrive already capitalised in English. */
+    .fi-global-search-result-group-header {
+        text-transform: none;
+    }
+
+    .fi-global-search-result-group-header::first-letter {
+        text-transform: uppercase;
+    }
+}

@@ -1,0 +1,66 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+# Published assets. `filament:upgrade` copies them from `vendor/` into subfolders of
+# `public/` after every `composer install` — Filament into `filament/`, the platform into
+# `app/` (`devels-*`), Filament plugins under their vendor's name (`leek/`, say). A committed
+# copy would drift from the installed version, so every subfolder is ignored; a file the
+# project puts straight into `public/js` or `public/css` is still committed.
+/public/css/*/
+/public/js/*/
+/public/fonts/*/
+
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# AI: what `php artisan boost:install`, `boost:update` and `platform:agents` generate. Every
+# developer creates it for their own environment (Herd, Sail…) and editor. Only the project's
+# own rules, guidelines and skills in `.ai/` (`.ai/guidelines/`, `.ai/rules/`, `.ai/skills/`),
+# which Boost puts into the generated files, are shared. Claude Code's shared settings
+# (`.claude/settings.json`) stay with the project. The exception in `.ai/` is
+# `.ai/rules/boost/`, where Boost generates rules itself.
+/.ai/rules/boost/
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/boost.json
+/.mcp.json
+/opencode.json
+/opencode.jsonc
+/.agents/
+/.amp/
+/.factory/
+/.grok/
+/.kiro/
+/.pi/
+/.claude/agents/
+/.claude/skills/
+/.claude/settings.local.json
+/.codex/
+/.cursor/
+/.gemini/
+/.junie/
+/.github/copilot-instructions.md
+/.github/skills/
+
+/.starter-kit.update.lock
