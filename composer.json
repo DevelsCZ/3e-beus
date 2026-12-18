@@ -6,6 +6,14 @@
     "license": "proprietary",
     "repositories": [
         {
+            "name": "beus-plugin-machines",
+            "type": "path",
+            "url": "./plugins/machines",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
             "type": "vcs",
             "url": "git@github.com:DevelsCZSkeleton/sk-platform-core.git"
         },
@@ -80,6 +88,7 @@
     ],
     "require": {
         "php": "^8.4",
+        "devels/beus-plugin-machines": "@dev",
         "devels/sk-platform-core": "^1.0.0-rc.21",
         "devels/sk-plugin-contact-forms": "^1.0.0-rc.5",
         "devels/sk-plugin-custom-fields": "^1.0.0-rc.5",

@@ -5,9 +5,14 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+use Devels\Platform\Extension\ExtensionSources;
+use Devels\Platform\Theme\Slots\RenderSlots;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Vite as FoundationVite;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,6 +31,24 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureModels();
+        $this->addSiteStylesheet();
+    }
+
+    /**
+     * The site's look (`resources/css/site.css`) on every page of the site, after the
+     * theme's stylesheet so that it wins where both style one element. Nothing until there
+     * is a build, as with the theme's own assets.
+     */
+    private function addSiteStylesheet(): void
+    {
+        $this->app->make(RenderSlots::class)->register(
+            'layout.head.end',
+            'site.stylesheet',
+            $this->app->make(ExtensionSources::class)->project(),
+            fn (): Htmlable => is_file(public_path('build/manifest.json')) || is_file(public_path('hot'))
+                ? $this->app->make(FoundationVite::class)(['resources/css/site.css'])
+                : new HtmlString(''),
+        );
     }
 
     /**

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use Database\Seeders\Concerns\SeedsPlatformContent;
-use Devels\Blog\BlogSettings;
 use Devels\CustomPostTypes\Contracts\Models\PostType as PostTypeContract;
 use Devels\Navigation\Contracts\Models\Menu as MenuContract;
+use Devels\Pages\Contracts\Models\Page as PageContract;
 use Devels\Pages\Pages;
 use Devels\Platform\I18n\Locales;
 use Illuminate\Database\Seeder;
@@ -18,13 +18,12 @@ use Illuminate\Database\Seeder;
  *
  * Each item is stored as `{type, value, label}` — the shape `Navigation::render()` resolves,
  * a page by its key so that renaming its address keeps it in the menu — and points at a
- * target that exists right now: the blog archive and the shop catalogue
- * only when those plugins are on, a page only when it is published. An item to nowhere
+ * target that exists right now: a page only when it is published, the open positions only
+ * while their post type is active. An item to nowhere
  * would be dropped by the renderer anyway; not writing it keeps `brokenItems()` honest.
  *
  * A menu that already exists is not rewritten. Whatever an editor arranged stays as it is,
- * and only seeded items it does not have yet — a shop switched on after the first seed,
- * the demo pages seeded after it — are appended. Items are matched by type and value, so
+ * and only seeded items it does not have yet are appended. Items are matched by type and value, so
  * running this twice adds nothing.
  */
 final class MenuSeeder extends Seeder
@@ -37,109 +36,91 @@ final class MenuSeeder extends Seeder
             return;
         }
 
-        $this->ensureMenu('header', ['cs' => 'Menu v záhlaví webu', 'en' => 'Header Menu', 'de' => 'Kopfzeilenmenü'], $this->headerItems());
-        $this->ensureMenu('footer', ['cs' => 'Menu v zápatí webu', 'en' => 'Footer Menu', 'de' => 'Fußzeilenmenü'], $this->footerItems());
+        $this->ensureMenu('header', ['cs' => 'Menu v záhlaví webu', 'en' => 'Header Menu'], $this->headerItems());
+        $this->ensureMenu('footer', ['cs' => 'Menu v zápatí webu', 'en' => 'Footer Menu'], $this->footerItems());
     }
 
     /**
-     * The reference kit's header: home; "About the starter kit" with three of its feature
-     * pages, the questions, the block showcase and the custom post type archives under it;
-     * the blog; the shop; and contact. Labelled as the reference's items read, which is
-     * each page's own title.
+     * The header of the design: the four pages and the open positions, in the order a
+     * visitor reads them. The front page is the logo's link, so it has no item of its own.
      *
      * @return list<array<string, mixed>>
      */
     private function headerItems(): array
     {
-        $items = [
-            $this->link('/', ['cs' => 'Úvodní stránka', 'en' => 'Homepage', 'de' => 'Startseite']),
-            $this->withChildren(
-                $this->page(DemoPagesSeeder::ABOUT, ['cs' => 'O starter kitu', 'en' => 'About the starter kit', 'de' => 'Über das Starter Kit']),
-                $this->page('content-under-control', ['cs' => 'Obsah pod kontrolou', 'en' => 'Content under control', 'de' => 'Inhalte unter Kontrolle']),
-                $this->page('pages-built-from-content-blocks', ['cs' => 'Stránky z obsahových bloků', 'en' => 'Pages built from content blocks', 'de' => 'Seiten aus Inhaltsblöcken']),
-                $this->page('seo-from-the-first-page', ['cs' => 'SEO od první stránky', 'en' => 'SEO from the first page', 'de' => 'SEO ab der ersten Seite']),
-                $this->page('faq', ['cs' => 'Otázky ke starter kitu', 'en' => 'Starter kit questions', 'de' => 'Fragen zum Starter Kit']),
-                $this->page(DemoBlocksSeeder::KEY, ['cs' => 'Ukázka obsahových bloků', 'en' => 'Content block showcase', 'de' => 'Inhaltsblöcke im Überblick']),
-                ...$this->postTypeArchives(),
-            ),
-            $this->pluginEnabled('blog')
-                ? $this->item('blog.archive', 'archive', $this->blogLabel())
-                : null,
-            $this->pluginEnabled('shop')
-                ? $this->item('shop.destination', 'catalogue', ['cs' => 'Produkty', 'en' => 'Products', 'de' => 'Produkte'])
-                : null,
-            $this->page('contact', ['cs' => 'Kontakt', 'en' => 'Contact', 'de' => 'Kontakt']),
-        ];
-
-        return array_values(array_filter($items));
+        return array_values(array_filter($this->mainItems()));
     }
 
     /**
-     * The blog's item, called what its archive is called: the heading written under the
-     * blog's settings — the demo's "Guides" — and plain "Blog" on a site that wrote none, so
-     * the menu and the page it opens never disagree.
-     *
-     * @return array<string, string>
-     */
-    private function blogLabel(): array
-    {
-        $labels = [];
-
-        foreach ($this->locales() as $locale) {
-            $labels[$locale] = BlogSettings::page($locale)['index_title'] ?? 'Blog';
-        }
-
-        return $labels;
-    }
-
-    /**
-     * The reference kit's footer: the two legal pages.
+     * The footer: the same pages as the header, and the privacy policy the inquiry form's
+     * consent refers to.
      *
      * @return list<array<string, mixed>>
      */
     private function footerItems(): array
     {
-        $items = [
-            $this->page('privacy-policy', ['cs' => 'Zásady ochrany osobních údajů', 'en' => 'Privacy policy', 'de' => 'Datenschutzerklärung']),
-            $this->page('cookie-policy', ['cs' => 'Zásady používání cookies', 'en' => 'Cookie policy', 'de' => 'Cookie-Richtlinie']),
-        ];
-
-        return array_values(array_filter($items));
+        return array_values(array_filter([
+            ...$this->mainItems(),
+            $this->systemPage('privacy-policy', ['cs' => 'Ochrana osobních údajů', 'en' => 'Privacy policy']),
+        ]));
     }
 
     /**
-     * The archive of every active custom post type, in the local environment only.
-     *
-     * Only there, as in the reference: the types that exist locally are the demo's, and a
-     * production seed must not put a project's own types into its menu behind its back.
-     * Linked by the type's key, which the plugin renders at the reader's address: a custom
-     * link would hold the default language's, and the German menu would point at the Czech
-     * archive.
-     *
-     * @return list<array<string, mixed>>
+     * @return list<array<string, mixed>|null>
      */
-    private function postTypeArchives(): array
+    private function mainItems(): array
     {
-        if (! app()->environment('local') || ! $this->pluginEnabled('custom-post-types')) {
-            return [];
+        return [
+            $this->page('o-nas', ['cs' => 'O nás']),
+            $this->page('strojni-vybaveni', ['cs' => 'Strojní vybavení']),
+            $this->page('certifikace-iso', ['cs' => 'Certifikace ISO']),
+            $this->postTypeArchive('volna-mista', ['cs' => 'Volná místa']),
+            $this->page('kontakt', ['cs' => 'Kontakt']),
+        ];
+    }
+
+    /**
+     * A system page — the privacy policy — by its key: on a Czech-only site it has no
+     * address under the key in any language, so `page()` would not find it.
+     *
+     * @param  array<string, string>  $label
+     * @return array<string, mixed>|null
+     */
+    private function systemPage(string $key, array $label): ?array
+    {
+        if (! $this->pluginEnabled('pages')) {
+            return null;
         }
 
-        $items = [];
+        $page = $this->model(PageContract::class)::query()->where('system_key', $key)->first();
 
-        foreach ($this->model(PostTypeContract::class)::query()->orderBy('position')->get() as $type) {
-            if (! $type->isActive()) {
-                continue;
-            }
-
-            $names = [];
-            foreach ($this->locales() as $locale) {
-                $names[$locale] = $type->typeName($locale) ?? $type->typeKey();
-            }
-
-            $items[] = $this->item('custom-post-types.archive', $type->typeKey(), $names);
+        if (! $page instanceof PageContract || ! app(Pages::class)->isVisible($page) || $page->pageKey() === null) {
+            return null;
         }
 
-        return $items;
+        $id = $page->pageKey();
+
+        return $this->item('pages.page', ctype_digit($id) ? (int) $id : $id, $label);
+    }
+
+    /**
+     * A post type's archive, when the type is there and active. Linked by the type's key,
+     * which the plugin renders at the reader's address.
+     *
+     * @param  array<string, string>  $label
+     * @return array<string, mixed>|null
+     */
+    private function postTypeArchive(string $key, array $label): ?array
+    {
+        if (! $this->pluginEnabled('custom-post-types')) {
+            return null;
+        }
+
+        $type = $this->model(PostTypeContract::class)::query()->where('key', $key)->first();
+
+        return $type instanceof PostTypeContract && $type->isActive()
+            ? $this->item('custom-post-types.archive', $key, $label)
+            : null;
     }
 
     /**
@@ -203,18 +184,6 @@ final class MenuSeeder extends Seeder
     }
 
     /**
-     * @param  array<string, string>  $label
-     * @return array<string, mixed>
-     */
-    private function link(string $url, array $label): array
-    {
-        // Per language, as the menu editor stores a typed address: the default language's,
-        // which the others fall back to. One string means the same to the site, but the
-        // editor would rewrite it on the first save and record an edit nobody made.
-        return $this->item('navigation.custom', [app(Locales::class)->defaultLocale() => $url], $label);
-    }
-
-    /**
      * A page, when it is there to be linked to.
      *
      * @param  array<string, string>  $label
@@ -241,24 +210,6 @@ final class MenuSeeder extends Seeder
         }
 
         return $this->item('pages.page', ctype_digit($key) ? (int) $key : $key, $label);
-    }
-
-    /**
-     * An item with the pages under it that are there to be linked to.
-     *
-     * @param  array<string, mixed>|null  $item
-     * @param  array<string, mixed>|null  ...$children
-     * @return array<string, mixed>|null
-     */
-    private function withChildren(?array $item, ?array ...$children): ?array
-    {
-        if ($item === null) {
-            return null;
-        }
-
-        $item['children'] = array_values(array_filter($children));
-
-        return $item;
     }
 
     /**

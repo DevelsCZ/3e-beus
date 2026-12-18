@@ -1,0 +1,366 @@
+[
+    {
+        "name": "Hermle C50",
+        "type": "CNC 5osé frézovací centrum",
+        "group": "cnc",
+        "image": "hermle.jpg",
+        "parameters": [
+            {
+                "label": "Řídicí systém",
+                "value": "Heidenhain iTNC 530"
+            },
+            {
+                "label": "Pojezdy os",
+                "value": "X 1000 · Y 1100 · Z 750 mm"
+            },
+            {
+                "label": "Otáčky vřetena",
+                "value": "max. 12 000 /min"
+            },
+            {
+                "label": "Výkon vřetena",
+                "value": "31 kW"
+            },
+            {
+                "label": "Točivý moment vřetena",
+                "value": "max. 24 Nm"
+            },
+            {
+                "label": "Rychloposuv",
+                "value": "55 m/min"
+            },
+            {
+                "label": "Zrychlení",
+                "value": "6 m/s²"
+            },
+            {
+                "label": "Průměr upínacího stolu",
+                "value": "1000 mm"
+            },
+            {
+                "label": "Naklápění stolu",
+                "value": "+100° / −100°"
+            },
+            {
+                "label": "Obrobek",
+                "value": "max. Ø 1310 mm, výška 810 mm"
+            },
+            {
+                "label": "Nosnost otočného stolu",
+                "value": "2000 kg"
+            }
+        ]
+    },
+    {
+        "name": "MCV 1000",
+        "type": "CNC 3osé obráběcí centrum",
+        "group": "cnc",
+        "image": "mcv.jpg",
+        "parameters": [
+            {
+                "label": "Řídicí systém",
+                "value": "Heidenhain iTNC 530"
+            },
+            {
+                "label": "Pojezdy os",
+                "value": "X 1000 · Y 600 · Z 660 mm"
+            },
+            {
+                "label": "Výkon vřetena",
+                "value": "11 kW"
+            },
+            {
+                "label": "Otáčky vřetena",
+                "value": "max. 8 000 /min"
+            },
+            {
+                "label": "Rychlost posuvu",
+                "value": "max. 5 000 mm/min"
+            },
+            {
+                "label": "Rychloposuv",
+                "value": "20 000 mm/min"
+            },
+            {
+                "label": "Upínací plocha",
+                "value": "1300 × 600 mm"
+            },
+            {
+                "label": "Hmotnost obrobku",
+                "value": "max. 700 kg"
+            }
+        ]
+    },
+    {
+        "name": "FP 66A",
+        "type": "CNC 3osé obráběcí centrum",
+        "group": "cnc",
+        "image": "fp66a.jpg",
+        "parameters": [
+            {
+                "label": "Řídicí systém",
+                "value": "Heidenhain iTNC 530"
+            },
+            {
+                "label": "Pojezdy os",
+                "value": "X 660 · Y 500 · Z 500 mm"
+            },
+            {
+                "label": "Výkon vřetena",
+                "value": "18,5 kW"
+            },
+            {
+                "label": "Otáčky vřetena",
+                "value": "max. 16 000 /min"
+            },
+            {
+                "label": "Rychlost posuvu",
+                "value": "max. 15 000 mm/min"
+            },
+            {
+                "label": "Rychloposuv",
+                "value": "20 000 mm/min"
+            },
+            {
+                "label": "Upínací plocha",
+                "value": "800 × 500 mm"
+            },
+            {
+                "label": "Hmotnost obrobku",
+                "value": "max. 500 kg"
+            }
+        ]
+    },
+    {
+        "name": "Fanuc Robocut α-1iC",
+        "type": "Drátová řezačka",
+        "group": "cnc",
+        "image": "fanuc.jpg",
+        "parameters": [
+            {
+                "label": "Pojezdy os",
+                "value": "X 550 · Y 370 · Z 300 mm"
+            },
+            {
+                "label": "Upínací plocha",
+                "value": "770 × 590 mm"
+            },
+            {
+                "label": "Hmotnost obrobku",
+                "value": "max. 1000 kg"
+            }
+        ]
+    },
+    {
+        "name": "SP 430 Y",
+        "type": "CNC soustruh",
+        "group": "cnc",
+        "image": "sp430.jpg",
+        "parameters": [
+            {
+                "label": "Řídicí systém",
+                "value": "Siemens Sinumerik 840D"
+            },
+            {
+                "label": "Výkon vřetena",
+                "value": "17 kW"
+            },
+            {
+                "label": "Průměr obrobku",
+                "value": "max. 480 mm"
+            },
+            {
+                "label": "Délka obrobku",
+                "value": "max. 1100 mm"
+            },
+            {
+                "label": "Průchod vřetenem",
+                "value": "max. 80 mm"
+            },
+            {
+                "label": "Otáčky vřetena",
+                "value": "max. 3 800 /min"
+            },
+            {
+                "label": "Poháněné nástroje",
+                "value": "osa Y, 6 pozic"
+            },
+            {
+                "label": "Hmotnost obrobku",
+                "value": "max. 400 kg"
+            }
+        ]
+    },
+    {
+        "name": "DEA Global A",
+        "type": "3D měřicí stroj",
+        "group": "cnc",
+        "image": "dea.jpg",
+        "parameters": [
+            {
+                "label": "Měřicí software",
+                "value": "PC-DMIS v3.7"
+            },
+            {
+                "label": "Pojezdy os",
+                "value": "X 700 · Y 1000 · Z 500 mm"
+            },
+            {
+                "label": "Hmotnost obrobku",
+                "value": "max. 320 kg"
+            }
+        ]
+    },
+    {
+        "name": "FNGJ 32",
+        "type": "Nástrojařská frézka s digitálním odměřováním",
+        "group": "classic",
+        "image": "fngj.jpg",
+        "parameters": [
+            {
+                "label": "Pojezdy os",
+                "value": "X 600 · Y 400 · Z 400 mm"
+            },
+            {
+                "label": "Upínací plocha",
+                "value": "510 × 370 mm"
+            },
+            {
+                "label": "Otáčky vřetena",
+                "value": "max. 2 000 /min"
+            },
+            {
+                "label": "Rychlost posuvu",
+                "value": "max. 400 mm/min"
+            }
+        ]
+    },
+    {
+        "name": "SV 18 RA/1000",
+        "type": "Hrotový soustruh",
+        "group": "classic",
+        "image": "sv18.jpg",
+        "parameters": [
+            {
+                "label": "Průměr obrobku",
+                "value": "max. 380 mm"
+            },
+            {
+                "label": "Délka obrobku",
+                "value": "max. 1000 mm"
+            },
+            {
+                "label": "Točná délka s kuž. pravítkem",
+                "value": "350 mm"
+            },
+            {
+                "label": "Průměr nad suportem",
+                "value": "max. 215 mm"
+            }
+        ]
+    },
+    {
+        "name": "BPH 300",
+        "type": "Bruska na plocho",
+        "group": "classic",
+        "image": "bph.jpg",
+        "parameters": [
+            {
+                "label": "Upínací plocha stolu",
+                "value": "300 × 1000 mm"
+            },
+            {
+                "label": "Podélný pohyb stolu",
+                "value": "1 060 mm"
+            },
+            {
+                "label": "Příčný pohyb stolu",
+                "value": "350 mm"
+            },
+            {
+                "label": "Velikost obrobku",
+                "value": "max. 300 × 1000 mm"
+            }
+        ]
+    },
+    {
+        "name": "BUA 16",
+        "type": "Bruska hrotová univerzální",
+        "group": "classic",
+        "image": "bua16.jpg",
+        "parameters": [
+            {
+                "label": "Průměr obrobku",
+                "value": "max. 160 mm"
+            },
+            {
+                "label": "Délka obrobku",
+                "value": "max. 250 mm"
+            }
+        ]
+    },
+    {
+        "name": "BUAJ 28",
+        "type": "Bruska hrotová univerzální",
+        "group": "classic",
+        "image": "buaj28.jpg",
+        "parameters": [
+            {
+                "label": "Průměr obrobku",
+                "value": "max. 280 mm"
+            },
+            {
+                "label": "Délka obrobku",
+                "value": "max. 630 mm"
+            }
+        ]
+    },
+    {
+        "name": "Bomar Economic 410",
+        "type": "Strojní pila",
+        "group": "classic",
+        "image": "bomar.jpg",
+        "parameters": [
+            {
+                "label": "Řez – obdélník",
+                "value": "400 × 150 mm"
+            },
+            {
+                "label": "Řez – průměr",
+                "value": "400 mm"
+            }
+        ]
+    },
+    {
+        "name": "LRS 40/530",
+        "type": "Ruční lis",
+        "group": "classic",
+        "image": "lrs.jpg",
+        "parameters": [
+            {
+                "label": "Velikost stolu",
+                "value": "500 × 450 mm"
+            },
+            {
+                "label": "Zdvih beranu",
+                "value": "400 mm"
+            }
+        ]
+    },
+    {
+        "name": "VS 32 B",
+        "type": "Sloupová vrtačka",
+        "group": "classic",
+        "image": "vs32.jpg",
+        "parameters": [
+            {
+                "label": "Velikost stolu",
+                "value": "400 × 300 mm"
+            },
+            {
+                "label": "Upínací kužel",
+                "value": "Morse 4"
+            }
+        ]
+    }
+]

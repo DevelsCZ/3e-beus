@@ -1,0 +1,25 @@
+{
+    "type": {
+        "key": "volna-mista",
+        "slug": {"cs": "volna-mista"},
+        "name": {"cs": "Volná pracovní místa"},
+        "description": {"cs": "Aktuálně obsazované pozice v nástrojárně v Dobříni u Roudnice nad Labem."}
+    },
+    "positions": [
+        {
+            "title": {"cs": "[NÁZEV POZICE 1]"},
+            "excerpt": {"cs": "[typ úvazku · směnnost · nástup]"},
+            "content": {"cs": "<p>[NÁPLŇ PRÁCE, POŽADAVKY A CO NABÍZÍME]</p>"}
+        },
+        {
+            "title": {"cs": "[NÁZEV POZICE 2]"},
+            "excerpt": {"cs": "[typ úvazku · směnnost · nástup]"},
+            "content": {"cs": "<p>[NÁPLŇ PRÁCE, POŽADAVKY A CO NABÍZÍME]</p>"}
+        },
+        {
+            "title": {"cs": "[NÁZEV POZICE 3]"},
+            "excerpt": {"cs": "[typ úvazku · směnnost · nástup]"},
+            "content": {"cs": "<p>[NÁPLŇ PRÁCE, POŽADAVKY A CO NABÍZÍME]</p>"}
+        }
+    ]
+}

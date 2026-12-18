@@ -1,0 +1,39 @@
+{
+    "Devels\\Beus\\Machines\\Contracts\\Models\\Machine": [
+        "interface",
+        "abstract public function group(): Devels\\Beus\\Machines\\MachineGroup",
+        "abstract public function isActive(): bool",
+        "abstract public function name(): string",
+        "abstract public function parameters(): array",
+        "abstract public function photoUrl(string $conversion = \"\"): ?string",
+        "abstract public function type(?string $locale = null): ?string",
+        "abstract public function uuid(): string"
+    ],
+    "Devels\\Beus\\Machines\\MachineGroup": [
+        "enum",
+        "case Cnc = \"cnc\"",
+        "case Classic = \"classic\"",
+        "public function label(): string",
+        "public static function options(): array"
+    ],
+    "Devels\\Beus\\Machines\\Machines": [
+        "final readonly class",
+        "public function active(): array",
+        "public function grouped(): array"
+    ],
+    "Devels\\Beus\\Machines\\Models\\Machine": [
+        "class extends Illuminate\\Database\\Eloquent\\Model implements ArrayAccess, Devels\\Beus\\Machines\\Contracts\\Models\\Machine, Devels\\Platform\\I18n\\Translates, Illuminate\\Contracts\\Broadcasting\\HasBroadcastChannel, Illuminate\\Contracts\\Queue\\QueueableEntity, Illuminate\\Contracts\\Routing\\UrlRoutable, Illuminate\\Contracts\\Support\\Arrayable, Illuminate\\Contracts\\Support\\CanBeEscapedWhenCastToString, Illuminate\\Contracts\\Support\\Jsonable, JsonSerializable, Spatie\\MediaLibrary\\HasMedia, Stringable",
+        "protected $attributes",
+        "protected $guarded",
+        "protected $table",
+        "protected function casts(): array",
+        "public function group(): Devels\\Beus\\Machines\\MachineGroup",
+        "public function isActive(): bool",
+        "public function name(): string",
+        "public function parameters(): array",
+        "public function photoUrl(string $conversion = \"\"): ?string",
+        "public function scopeActive(Illuminate\\Database\\Eloquent\\Builder $query): Illuminate\\Database\\Eloquent\\Builder",
+        "public function translatableAttributes(): array",
+        "public function type(?string $locale = null): ?string"
+    ]
+}

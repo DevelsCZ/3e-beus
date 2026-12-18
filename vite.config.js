@@ -13,6 +13,9 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
+                // The site's look, added to every page after the theme's own stylesheet
+                // (AppServiceProvider, slot `layout.head.end`).
+                'resources/css/site.css',
                 // The admin's looks — Filament themes the panel takes with `->viteTheme()`,
                 // both compiled so `ADMIN_THEME` switches without a rebuild.
                 'resources/css/filament/admin/themes/classic.css',

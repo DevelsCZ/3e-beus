@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dcf04e1adadc3fa06718a005f4132b3e",
+    "content-hash": "366d1f37f0b7dd0b92b76585ce8fd2f8",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -843,6 +843,115 @@
                 }
             ],
             "time": "2026-09-18T07:38:01+00:00"
+        },
+        {
+            "name": "devels/beus-plugin-machines",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./plugins/machines",
+                "reference": "9d0d6e4e2740f293e7173a8da9d46287de901616"
+            },
+            "require": {
+                "devels/sk-platform-core": "^1.0",
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.12.1",
+                "laravel/pint": "^1.32.1",
+                "orchestra/testbench": "^11.2.0",
+                "pestphp/pest": "^5.2.1",
+                "pestphp/pest-plugin-laravel": "^5.0.1",
+                "pestphp/pest-plugin-type-coverage": "^5.0.2",
+                "rector/rector": "^2.6.7"
+            },
+            "type": "devels-plugin",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.0.x-dev"
+                },
+                "laravel": {
+                    "dont-discover": [
+                        "*"
+                    ]
+                },
+                "devels-plugin": {
+                    "id": "machines",
+                    "icon": "heroicon-o-wrench-screwdriver",
+                    "provider": "Devels\\Beus\\Machines\\MachinesServiceProvider",
+                    "requires-plugins": [],
+                    "optional-integrations": [],
+                    "permissions": "Devels\\Beus\\Machines\\Acl\\MachinesPermissions",
+                    "purger": "Devels\\Beus\\Machines\\Internal\\MachinesPurger",
+                    "uploads": {
+                        "photos": {
+                            "collections": [
+                                "main-image"
+                            ]
+                        }
+                    },
+                    "panel-plugin": "Devels\\Beus\\Machines\\Filament\\MachinesPanelPlugin",
+                    "demo-seeder": "Devels\\Beus\\Machines\\Demo\\MachinesDemoSeeder",
+                    "migrations-path": "database/migrations",
+                    "config": {
+                        "key": "machines",
+                        "path": "config/machines.php",
+                        "schema": "Devels\\Beus\\Machines\\MachinesConfigSchema"
+                    },
+                    "assets": {
+                        "entrypoints": [],
+                        "tailwind-sources": [
+                            "resources/views"
+                        ]
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Devels\\Beus\\Machines\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Devels\\Beus\\Machines\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test:refactor": [
+                    "rector --dry-run --ansi"
+                ],
+                "test:lint": [
+                    "pint --test --parallel"
+                ],
+                "test:types": [
+                    "phpstan analyse --memory-limit=2G --ansi"
+                ],
+                "test:type-coverage": [
+                    "@php -d memory_limit=1G vendor/bin/pest --type-coverage --min=100"
+                ],
+                "test:arch": [
+                    "@php -d memory_limit=512M vendor/bin/pest --testsuite=Arch --ci --colors=always"
+                ],
+                "test:unit": [
+                    "@php -d memory_limit=2G vendor/bin/pest --testsuite=Unit,Feature --ci --parallel --colors=always --coverage --min=90"
+                ],
+                "test": [
+                    "@composer test:refactor",
+                    "@composer test:lint",
+                    "@composer test:types",
+                    "@composer test:type-coverage",
+                    "@composer test:arch",
+                    "@composer test:unit"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "The machine park of Nástrojárna BEUS: machines by group, with a photo and their figures, and an editor block that shows them.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "devels/sk-platform-core",
@@ -15468,6 +15577,7 @@
     "aliases": [],
     "minimum-stability": "RC",
     "stability-flags": {
+        "devels/beus-plugin-machines": 20,
         "devels/sk-platform-core": 5,
         "devels/sk-plugin-contact-forms": 5,
         "devels/sk-plugin-custom-fields": 5,

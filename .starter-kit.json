@@ -45,6 +45,9 @@
         },
         "email-log": {
             "enabled": true
+        },
+        "machines": {
+            "enabled": true
         }
     },
     "managed": {

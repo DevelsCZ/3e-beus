@@ -1,0 +1,53 @@
+{
+    "schema:machines.machine.form": [
+        "anchor: display",
+        "anchor: machine",
+        "anchor: parameters",
+        "anchor: photo",
+        "type: Filament\\Schemas\\Components\\Component"
+    ],
+    "schema:machines.machine.table.columns": [
+        "anchor: created_at",
+        "anchor: created_by_id",
+        "anchor: deleted_at",
+        "anchor: deleted_by_id",
+        "anchor: group",
+        "anchor: id",
+        "anchor: is_active",
+        "anchor: main_image",
+        "anchor: name",
+        "anchor: parameters_count",
+        "anchor: type",
+        "anchor: updated_at",
+        "anchor: updated_by_id",
+        "type: Filament\\Tables\\Columns\\Column"
+    ],
+    "schema:machines.machine.table.filters": [
+        "anchor: created_by_id",
+        "anchor: deleted_by_id",
+        "anchor: group",
+        "anchor: is_active",
+        "anchor: trashed",
+        "anchor: updated_by_id",
+        "type: Filament\\Tables\\Filters\\BaseFilter"
+    ],
+    "schema:machines.machine.table.record-actions": [
+        "anchor: delete",
+        "anchor: edit",
+        "anchor: forceDelete",
+        "anchor: restore",
+        "type: Filament\\Actions\\Action"
+    ],
+    "schema:machines.machine.table.toolbar-actions": [
+        "anchor: activate",
+        "anchor: deactivate",
+        "anchor: delete",
+        "anchor: forceDelete",
+        "anchor: restore",
+        "type: Filament\\Actions\\Action"
+    ],
+    "upload:machines.photos": [
+        "collection: main-image",
+        "visibility: public"
+    ]
+}

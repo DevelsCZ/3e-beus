@@ -1,0 +1,99 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "devels/beus-plugin-machines",
+    "description": "The machine park of Nástrojárna BEUS: machines by group, with a photo and their figures, and an editor block that shows them.",
+    "type": "devels-plugin",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4",
+        "devels/sk-platform-core": "^1.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.12.1",
+        "laravel/pint": "^1.32.1",
+        "orchestra/testbench": "^11.2.0",
+        "pestphp/pest": "^5.2.1",
+        "pestphp/pest-plugin-laravel": "^5.0.1",
+        "pestphp/pest-plugin-type-coverage": "^5.0.2",
+        "rector/rector": "^2.6.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "Devels\\Beus\\Machines\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Devels\\Beus\\Machines\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        },
+        "laravel": {
+            "dont-discover": [
+                "*"
+            ]
+        },
+        "devels-plugin": {
+            "id": "machines",
+            "icon": "heroicon-o-wrench-screwdriver",
+            "provider": "Devels\\Beus\\Machines\\MachinesServiceProvider",
+            "requires-plugins": [],
+            "optional-integrations": [],
+            "permissions": "Devels\\Beus\\Machines\\Acl\\MachinesPermissions",
+            "purger": "Devels\\Beus\\Machines\\Internal\\MachinesPurger",
+            "uploads": {
+                "photos": {
+                    "collections": [
+                        "main-image"
+                    ]
+                }
+            },
+            "panel-plugin": "Devels\\Beus\\Machines\\Filament\\MachinesPanelPlugin",
+            "demo-seeder": "Devels\\Beus\\Machines\\Demo\\MachinesDemoSeeder",
+            "migrations-path": "database/migrations",
+            "config": {
+                "key": "machines",
+                "path": "config/machines.php",
+                "schema": "Devels\\Beus\\Machines\\MachinesConfigSchema"
+            },
+            "assets": {
+                "entrypoints": [],
+                "tailwind-sources": [
+                    "resources/views"
+                ]
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test:refactor": "rector --dry-run --ansi",
+        "test:lint": "pint --test --parallel",
+        "test:types": "phpstan analyse --memory-limit=2G --ansi",
+        "test:type-coverage": "@php -d memory_limit=1G vendor/bin/pest --type-coverage --min=100",
+        "test:arch": "@php -d memory_limit=512M vendor/bin/pest --testsuite=Arch --ci --colors=always",
+        "test:unit": "@php -d memory_limit=2G vendor/bin/pest --testsuite=Unit,Feature --ci --parallel --colors=always --coverage --min=90",
+        "test": [
+            "@composer test:refactor",
+            "@composer test:lint",
+            "@composer test:types",
+            "@composer test:type-coverage",
+            "@composer test:arch",
+            "@composer test:unit"
+        ]
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [{
+        "name": "sk-platform-core",
+        "type": "vcs",
+        "url": "git@github.com:DevelsCZSkeleton/sk-platform-core.git"
+    }]
+}

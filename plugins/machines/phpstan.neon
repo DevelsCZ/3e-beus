@@ -1,0 +1,21 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    # The package's own result cache. In the shared system temp every package overwrote the
+    # one before it, so nothing was ever reused between runs.
+    tmpDir: .phpstan-cache
+    # Runs after Larastan's own bootstrap, which is what boots the application this file
+    # then teaches about the plugin's view namespace.
+    bootstrapFiles:
+        - phpstan/views.php
+
+    level: max
+    paths:
+        - src
+        - tests
+    excludePaths:
+        # Pest's arch DSL resolves through magic calls at runtime; there is nothing here
+        # for static analysis to model.
+        - tests/Arch
+    treatPhpDocTypesAsCertain: false

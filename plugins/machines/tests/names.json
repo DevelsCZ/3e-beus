@@ -1,0 +1,54 @@
+{
+    "commands": [],
+    "config": [
+        "machines.models.machine"
+    ],
+    "env": [],
+    "translations": [
+        "admin.machines.actions.add_parameter",
+        "admin.machines.attributes.group",
+        "admin.machines.attributes.is_active",
+        "admin.machines.attributes.name",
+        "admin.machines.attributes.parameter_label",
+        "admin.machines.attributes.parameter_value",
+        "admin.machines.attributes.parameters",
+        "admin.machines.attributes.parameters_count",
+        "admin.machines.attributes.photo",
+        "admin.machines.attributes.position",
+        "admin.machines.attributes.type",
+        "admin.machines.helper.parameters",
+        "admin.machines.helper.photo_guidance",
+        "admin.machines.model",
+        "admin.machines.model_accusative",
+        "admin.machines.models",
+        "admin.machines.navigation",
+        "admin.machines.sections.display",
+        "admin.machines.sections.machine",
+        "blocks.help",
+        "blocks.label",
+        "blocks.preview",
+        "plugin.description",
+        "plugin.name",
+        "site.groups.classic",
+        "site.groups.cnc",
+        "site.list_label"
+    ],
+    "routes": [],
+    "permissions": [
+        "machines.machines.create",
+        "machines.machines.delete",
+        "machines.machines.delete-any",
+        "machines.machines.force-delete",
+        "machines.machines.force-delete-any",
+        "machines.machines.reorder",
+        "machines.machines.restore",
+        "machines.machines.restore-any",
+        "machines.machines.update",
+        "machines.machines.view",
+        "machines.machines.view-any"
+    ],
+    "views": [
+        "machines::blocks.machines",
+        "machines::blocks.preview"
+    ]
+}

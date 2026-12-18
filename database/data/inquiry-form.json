@@ -1,0 +1,16 @@
+{
+    "key": "poptavka",
+    "name": {"cs": "Napište nám, co potřebujete vyrobit"},
+    "description": {"cs": "Pošlete nám popis zakázky nebo výkres – ozveme se vám s nabídkou."},
+    "submit": {"cs": "Odeslat poptávku"},
+    "success": {"cs": "Děkujeme za poptávku. Ozveme se vám s nabídkou co nejdříve."},
+    "fields": [
+        {"key": "name", "kind": "text", "label": {"cs": "Jméno a příjmení"}, "required": true},
+        {"key": "company", "kind": "text", "label": {"cs": "Firma"}, "required": false},
+        {"key": "email", "kind": "email", "label": {"cs": "E-mail"}, "required": true},
+        {"key": "phone", "kind": "phone", "label": {"cs": "Telefon"}, "required": false},
+        {"key": "message", "kind": "message", "label": {"cs": "Zpráva / popis zakázky"}, "required": true},
+        {"key": "drawing", "kind": "file", "label": {"cs": "Výkres nebo jiné podklady"}, "required": false},
+        {"key": "consent", "kind": "consent", "label": {"cs": "Souhlasím se zpracováním osobních údajů za účelem vyřízení poptávky."}, "required": true}
+    ]
+}
